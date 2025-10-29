@@ -2,23 +2,29 @@
 
 A premium web-based CS:GO case opening simulator with authentic rarity tiers and probabilities.
 
-## 🎨 Rarity System (CS:GO Authentic)
+## 🎨 Rarity System (Rebalanced for Better Economy!)
 
 | Color | Rarity | Grade | Probability | Multiplier | Example |
 |-------|--------|-------|-------------|------------|---------|
-| 🟧 Orange | Contraband | Contraband | 0.01% | 250x | M4A4 Howl |
-| 🟨 Gold | Exceedingly Rare | Exceedingly Rare | 0.03% | 100x | ★ Knives & Gloves |
-| 🟥 Red | Ancient | Covert | 0.06% | 20x | AWP Dragon Lore |
-| 🟪 Pink | Legendary | Classified | 0.26% | 10x | AK-47 Vulcan |
-| 🟣 Purple | Mythical | Restricted | 0.64% | 5x | M4A4 Asiimov |
-| 🟦 Dark Blue | Rare | Mil-Spec | 3.2% | 2x | AK-47 Redline |
-| 🔵 Light Blue | Uncommon | Industrial Grade | 15.98% | 0.8x | P90 Sand Spray |
-| ⚪ White | Common | Consumer Grade | 79.92% | 0.3x | P250 Sand Dune |
+| 🟧 Orange | Contraband | Contraband | 0.05% | 500x | M4A4 Howl |
+| 🟨 Gold | Exceedingly Rare | Exceedingly Rare | 0.2% | 200x | ★ Knives & Gloves |
+| 🟥 Red | Ancient | Covert | 0.8% | 45x | AWP Dragon Lore |
+| 🟪 Pink | Legendary | Classified | 2% | 18x | AK-47 Vulcan |
+| 🟣 Purple | Mythical | Restricted | 5% | 8x | M4A4 Asiimov |
+| 🟦 Dark Blue | Rare | Mil-Spec | 12% | 3.5x | AK-47 Redline |
+| 🔵 Light Blue | Uncommon | Industrial Grade | 25% | 1.5x | P90 Sand Spray |
+| ⚪ White | Common | Consumer Grade | 55% | 0.8x | P250 Sand Dune |
+
+**💰 Economy Improvements:**
+- **Better Odds**: Rare items are 10x more common!
+- **Higher Multipliers**: Even common items return 80% of case value
+- **Positive Expected Value**: You can actually make profit now!
+- **More Exciting**: See legendary drops much more frequently
 
 ## 🎮 Features
 
-- **79 Different Cases** - From $2.00 to $25.00
-- **Authentic CS:GO Rarity System** - 8 tiers with realistic probabilities
+- **79 Different Cases** - From $1.00 to $12.50 (Rebalanced for better economy!)
+- **Improved Rarity System** - 8 tiers with balanced probabilities for actual profit potential
 - **Smooth Animations** - Premium reel-based case opening
 - **⚡ Instant Skip Toggle** - Skip animations for rapid case opening
 - **Horizontal Scrolling Layout** - Space-efficient design for browsing all cases

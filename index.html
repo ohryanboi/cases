@@ -111,7 +111,10 @@
 
             <!-- Inventory Section -->
             <section class="inventory-section">
-                <h2 class="section-title">Your Inventory</h2>
+                <div class="inventory-header">
+                    <h2 class="section-title">Your Inventory</h2>
+                    <button class="sell-all-btn" id="sellAllBtn">💰 Sell All Unlocked</button>
+                </div>
                 <div class="inventory-grid" id="inventoryGrid">
                     <div class="empty-inventory">
                         <span class="empty-icon">📦</span>
@@ -131,57 +134,57 @@
                     <div class="chance-item rarity-contraband">
                         <div class="chance-rarity">Contraband</div>
                         <div class="chance-grade">Orange</div>
-                        <div class="chance-probability">0.01%</div>
-                        <div class="chance-multiplier">250x Value</div>
+                        <div class="chance-probability">0.05%</div>
+                        <div class="chance-multiplier">500x Value</div>
                         <div class="chance-example">M4A4 Howl</div>
                     </div>
                     <div class="chance-item rarity-exceedingly_rare">
                         <div class="chance-rarity">Exceedingly Rare</div>
                         <div class="chance-grade">Gold</div>
-                        <div class="chance-probability">0.03%</div>
-                        <div class="chance-multiplier">100x Value</div>
+                        <div class="chance-probability">0.2%</div>
+                        <div class="chance-multiplier">200x Value</div>
                         <div class="chance-example">★ Knives & Gloves</div>
                     </div>
                     <div class="chance-item rarity-ancient">
                         <div class="chance-rarity">Covert</div>
                         <div class="chance-grade">Ancient (Red)</div>
-                        <div class="chance-probability">0.06%</div>
-                        <div class="chance-multiplier">20x Value</div>
+                        <div class="chance-probability">0.8%</div>
+                        <div class="chance-multiplier">45x Value</div>
                         <div class="chance-example">AWP Dragon Lore</div>
                     </div>
                     <div class="chance-item rarity-legendary">
                         <div class="chance-rarity">Classified</div>
                         <div class="chance-grade">Legendary (Pink)</div>
-                        <div class="chance-probability">0.26%</div>
-                        <div class="chance-multiplier">10x Value</div>
+                        <div class="chance-probability">2%</div>
+                        <div class="chance-multiplier">18x Value</div>
                         <div class="chance-example">AK-47 Vulcan</div>
                     </div>
                     <div class="chance-item rarity-mythical">
                         <div class="chance-rarity">Restricted</div>
                         <div class="chance-grade">Mythical (Purple)</div>
-                        <div class="chance-probability">0.64%</div>
-                        <div class="chance-multiplier">5x Value</div>
+                        <div class="chance-probability">5%</div>
+                        <div class="chance-multiplier">8x Value</div>
                         <div class="chance-example">M4A4 Asiimov</div>
                     </div>
                     <div class="chance-item rarity-rare">
                         <div class="chance-rarity">Mil-Spec</div>
                         <div class="chance-grade">Rare (Dark Blue)</div>
-                        <div class="chance-probability">3.2%</div>
-                        <div class="chance-multiplier">2x Value</div>
+                        <div class="chance-probability">12%</div>
+                        <div class="chance-multiplier">3.5x Value</div>
                         <div class="chance-example">AK-47 Redline</div>
                     </div>
                     <div class="chance-item rarity-uncommon">
                         <div class="chance-rarity">Industrial Grade</div>
                         <div class="chance-grade">Uncommon (Light Blue)</div>
-                        <div class="chance-probability">15.98%</div>
-                        <div class="chance-multiplier">0.8x Value</div>
+                        <div class="chance-probability">25%</div>
+                        <div class="chance-multiplier">1.5x Value</div>
                         <div class="chance-example">P90 Sand Spray</div>
                     </div>
                     <div class="chance-item rarity-common">
                         <div class="chance-rarity">Consumer Grade</div>
                         <div class="chance-grade">Common (White)</div>
-                        <div class="chance-probability">79.92%</div>
-                        <div class="chance-multiplier">0.3x Value</div>
+                        <div class="chance-probability">55%</div>
+                        <div class="chance-multiplier">0.8x Value</div>
                         <div class="chance-example">P250 Sand Dune</div>
                     </div>
                 </div>
@@ -190,6 +193,104 @@
                     <p>🎲 Each case opening is independent with the same probabilities</p>
                 </div>
             </div>
+        </div>
+    </div>
+
+    <!-- Knife Reveal Modal -->
+    <div class="knife-reveal-modal" id="knifeModal">
+        <div class="knife-overlay" id="knifeOverlay"></div>
+        <div class="knife-reveal-content">
+            <button class="close-btn" id="closeKnifeModal">×</button>
+            <div class="knife-stars">★ ★ ★</div>
+            <h1 class="knife-announcement">RARE KNIFE UNBOXED!</h1>
+            <div class="knife-animation-container">
+                <div class="knife-glow" id="knifeGlow"></div>
+                <div class="knife-icon-spin" id="knifeIconSpin">🔪</div>
+            </div>
+            <div class="knife-details">
+                <div class="knife-name" id="knifeName">★ Karambit | Fade</div>
+                <div class="knife-pattern-display" id="knifePatternDisplay">
+                    <span class="pattern-label">Pattern:</span>
+                    <span class="pattern-value" id="knifePattern">Fade</span>
+                </div>
+                <div class="knife-wear-display" id="knifeWearDisplay">
+                    <span class="wear-label">Wear:</span>
+                    <span class="wear-value" id="knifeWear">Factory New</span>
+                </div>
+                <div class="knife-value-display" id="knifeValueDisplay">$0.00</div>
+            </div>
+            <button class="knife-continue-btn" id="knifeContinueBtn">Continue</button>
+        </div>
+    </div>
+
+    <!-- Item Inspection Modal -->
+    <div class="inspect-modal" id="inspectModal">
+        <div class="modal-overlay" id="inspectOverlay"></div>
+        <div class="inspect-content">
+            <button class="close-btn" id="closeInspectModal">×</button>
+            <h2 class="inspect-title">Item Inspection</h2>
+
+            <div class="inspect-item-display">
+                <div class="inspect-icon" id="inspectIcon">🔫</div>
+                <div class="inspect-name" id="inspectName">AK-47 | Redline</div>
+                <div class="inspect-rarity" id="inspectRarity">Mil-Spec</div>
+            </div>
+
+            <div class="inspect-stats-grid">
+                <div class="stat-row">
+                    <span class="stat-label">Float Value:</span>
+                    <span class="stat-value" id="statFloat">0.12345678</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Float Quality:</span>
+                    <span class="stat-value quality" id="statFloatQuality">Good</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Wear:</span>
+                    <span class="stat-value" id="statWear">Field-Tested</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Pattern Index:</span>
+                    <span class="stat-value" id="statPattern">661</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Paint Seed:</span>
+                    <span class="stat-value" id="statPaintSeed">420</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Paint Index:</span>
+                    <span class="stat-value" id="statPaintIndex">282</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Def Index:</span>
+                    <span class="stat-value" id="statDefIndex">7</span>
+                </div>
+                <div class="stat-row stat-value-row">
+                    <span class="stat-label">Market Value:</span>
+                    <span class="stat-value value-highlight" id="statValue">$45.00</span>
+                </div>
+            </div>
+
+            <button class="inspect-close-btn" id="inspectCloseBtn">Close</button>
+        </div>
+    </div>
+
+    <!-- Secret Cheat Menu (Hidden) -->
+    <div class="cheat-menu" id="cheatMenu">
+        <div class="cheat-header">
+            <h3>🎮 Developer Console</h3>
+            <button class="cheat-close" id="closeCheatMenu">×</button>
+        </div>
+        <div class="cheat-content">
+            <button class="cheat-btn" onclick="cheatInfiniteMoney()">💰 Infinite Money ($999,999)</button>
+            <button class="cheat-btn" onclick="cheatAddMoney()">💵 Add $10,000</button>
+            <button class="cheat-btn" onclick="cheatAllRarities()">🎁 Get All Rarities</button>
+            <button class="cheat-btn" onclick="cheatLegendaryItem()">⭐ Get Legendary Item</button>
+            <button class="cheat-btn" onclick="cheatKnife()">🔪 Get Random Knife</button>
+            <button class="cheat-btn" onclick="cheatContraband()">🟧 Get M4A4 Howl</button>
+            <button class="cheat-btn" onclick="cheatResetStats()">📊 Reset Stats</button>
+            <button class="cheat-btn" onclick="cheatClearInventory()">🗑️ Clear Inventory</button>
+            <button class="cheat-btn" onclick="cheatLuckyMode()">🍀 Lucky Mode (5 min)</button>
         </div>
     </div>
 

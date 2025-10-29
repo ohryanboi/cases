@@ -660,6 +660,33 @@ body {
     opacity: 0.5;
 }
 
+.inventory-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.sell-all-btn {
+    background: linear-gradient(135deg, #e74c3c, #c0392b);
+    border: none;
+    color: var(--text);
+    padding: 12px 24px;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
+}
+
+.sell-all-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 25px rgba(231, 76, 60, 0.5);
+}
+
 .inventory-item {
     background: var(--card-bg);
     border: 2px solid;
@@ -668,11 +695,119 @@ body {
     text-align: center;
     transition: all 0.3s ease;
     backdrop-filter: blur(10px);
+    position: relative;
+}
+
+.inventory-item.is-knife {
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(255, 140, 0, 0.1));
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+}
+
+.knife-badge {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, #ffd700, #ff8c00);
+    color: #000;
+    font-size: 0.7rem;
+    font-weight: 900;
+    padding: 3px 10px;
+    border-radius: 10px;
+    letter-spacing: 1px;
+    box-shadow: 0 2px 10px rgba(255, 215, 0, 0.5);
+    animation: badgePulse 2s infinite;
+    z-index: 10;
+}
+
+.float-badge {
+    position: absolute;
+    top: -10px;
+    right: 10px;
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 8px;
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    z-index: 10;
+}
+
+.float-badge.perfect {
+    background: linear-gradient(135deg, #ffd700, #ff8c00);
+    color: #000;
+    animation: badgePulse 2s infinite;
+}
+
+.float-badge.good {
+    background: rgba(46, 204, 113, 0.9);
+    color: #fff;
+}
+
+@keyframes badgePulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+.knife-info {
+    display: flex;
+    gap: 5px;
+    justify-content: center;
+    margin-top: 5px;
+    margin-bottom: 5px;
+}
+
+.knife-pattern-tag,
+.knife-wear-tag {
+    font-size: 0.75rem;
+    padding: 3px 8px;
+    border-radius: 5px;
+    font-weight: 700;
+}
+
+.knife-pattern-tag {
+    background: rgba(255, 140, 0, 0.3);
+    color: #ff8c00;
+    border: 1px solid #ff8c00;
+}
+
+.knife-wear-tag {
+    background: rgba(65, 105, 225, 0.3);
+    color: #4169e1;
+    border: 1px solid #4169e1;
+}
+
+.inventory-item.locked {
+    opacity: 0.9;
+    border-style: dashed;
 }
 
 .inventory-item:hover {
     transform: translateY(-5px);
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.lock-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    z-index: 10;
+}
+
+.lock-btn:hover {
+    background: rgba(0, 0, 0, 0.8);
+    transform: scale(1.1);
 }
 
 .inventory-item-icon {
@@ -687,11 +822,49 @@ body {
     margin-bottom: 5px;
 }
 
+.item-stats-preview {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    margin: 8px 0;
+    padding: 8px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 6px;
+    font-size: 0.75rem;
+}
+
+.stat-preview {
+    color: rgba(255, 255, 255, 0.7);
+    font-family: 'Courier New', monospace;
+    font-weight: 600;
+}
+
 .inventory-item-value {
     color: var(--gold);
     font-weight: 700;
     font-size: 1.1rem;
     margin-bottom: 10px;
+}
+
+.inspect-btn {
+    width: 100%;
+    padding: 8px 16px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    border: none;
+    border-radius: 6px;
+    color: var(--text);
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+}
+
+.inspect-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(74, 144, 226, 0.5);
 }
 
 .sell-btn {
@@ -709,9 +882,15 @@ body {
     letter-spacing: 1px;
 }
 
-.sell-btn:hover {
+.sell-btn:hover:not(:disabled) {
     transform: translateY(-2px);
     box-shadow: 0 5px 15px rgba(255, 215, 0, 0.5);
+}
+
+.sell-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: linear-gradient(135deg, #666, #444);
 }
 
 /* Rarity Colors - CS:GO Style */
@@ -929,5 +1108,507 @@ body {
     .inventory-grid {
         grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
     }
+}
+
+/* Knife Reveal Modal */
+.knife-reveal-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10000;
+    animation: fadeIn 0.5s ease;
+}
+
+.knife-reveal-modal.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.knife-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    z-index: 10000;
+}
+
+.knife-reveal-content {
+    position: relative;
+    z-index: 10001;
+    background: linear-gradient(135deg, rgba(20, 20, 30, 0.98), rgba(30, 30, 45, 0.98));
+    border: 3px solid #ffd700;
+    border-radius: 30px;
+    padding: 50px;
+    max-width: 600px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 0 100px rgba(255, 215, 0, 0.5), 0 0 200px rgba(255, 215, 0, 0.3);
+    animation: knifeModalAppear 0.8s ease-out;
+}
+
+@keyframes knifeModalAppear {
+    0% {
+        transform: scale(0.5) rotate(-10deg);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.1) rotate(5deg);
+    }
+    100% {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+    }
+}
+
+.knife-stars {
+    font-size: 3rem;
+    color: #ffd700;
+    margin-bottom: 10px;
+    animation: starPulse 2s infinite;
+}
+
+@keyframes starPulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.2);
+        opacity: 0.8;
+    }
+}
+
+.knife-announcement {
+    font-size: 2.5rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, #ffd700, #ff8c00, #ffd700);
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 30px;
+    animation: gradientShift 3s ease infinite;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+}
+
+@keyframes gradientShift {
+    0%, 100% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+.knife-animation-container {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    margin: 0 auto 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.knife-glow {
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 215, 0, 0.4), transparent);
+    animation: glowPulse 2s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.6;
+    }
+    50% {
+        transform: scale(1.3);
+        opacity: 1;
+    }
+}
+
+.knife-icon-spin {
+    font-size: 10rem;
+    position: relative;
+    z-index: 2;
+    animation: epicKnifeSpin 3s ease-out;
+    filter: drop-shadow(0 0 30px rgba(255, 215, 0, 0.8));
+}
+
+@keyframes epicKnifeSpin {
+    0% {
+        transform: scale(0) rotate(0deg);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.5) rotate(720deg);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1) rotate(1080deg);
+        opacity: 1;
+    }
+}
+
+.knife-details {
+    margin-bottom: 30px;
+}
+
+.knife-name {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #ffd700;
+    margin-bottom: 20px;
+    text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+}
+
+.knife-pattern-display,
+.knife-wear-display {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+}
+
+.pattern-label,
+.wear-label {
+    opacity: 0.7;
+    font-weight: 600;
+}
+
+.pattern-value {
+    color: #ff8c00;
+    font-weight: 700;
+    font-size: 1.3rem;
+}
+
+.wear-value {
+    color: #4169e1;
+    font-weight: 700;
+    font-size: 1.3rem;
+}
+
+.knife-value-display {
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: #2ecc71;
+    margin-top: 20px;
+    text-shadow: 0 0 20px rgba(46, 204, 113, 0.5);
+}
+
+.knife-continue-btn {
+    width: 100%;
+    padding: 20px;
+    background: linear-gradient(135deg, #ffd700, #ff8c00);
+    border: none;
+    border-radius: 15px;
+    color: #000;
+    font-size: 1.3rem;
+    font-weight: 900;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    box-shadow: 0 5px 20px rgba(255, 215, 0, 0.4);
+}
+
+.knife-continue-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(255, 215, 0, 0.6);
+}
+
+/* Item Inspection Modal */
+.inspect-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 9999;
+}
+
+.inspect-modal.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.inspect-content {
+    background: linear-gradient(135deg, var(--bg-dark), var(--card-bg));
+    border: 2px solid var(--primary);
+    border-radius: 20px;
+    padding: 30px;
+    max-width: 600px;
+    width: 90%;
+    position: relative;
+    z-index: 10001;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(20px);
+    animation: modalSlideIn 0.3s ease;
+}
+
+.inspect-title {
+    text-align: center;
+    font-size: 1.8rem;
+    margin-bottom: 25px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.inspect-item-display {
+    text-align: center;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    margin-bottom: 25px;
+}
+
+.inspect-icon {
+    font-size: 4rem;
+    margin-bottom: 15px;
+    animation: iconFloat 3s ease-in-out infinite;
+}
+
+.inspect-name {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--text);
+}
+
+.inspect-rarity {
+    font-size: 1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.inspect-stats-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.stat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    border-left: 3px solid var(--primary);
+    transition: all 0.2s ease;
+}
+
+.stat-row:hover {
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateX(5px);
+}
+
+.stat-row.stat-value-row {
+    border-left-color: var(--gold);
+    background: rgba(255, 215, 0, 0.1);
+}
+
+.stat-label {
+    font-size: 0.95rem;
+    opacity: 0.8;
+    font-weight: 600;
+}
+
+.stat-value {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text);
+    font-family: 'Courier New', monospace;
+}
+
+.stat-value.value-highlight {
+    color: var(--gold);
+    font-size: 1.2rem;
+}
+
+.stat-value.quality {
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    padding: 4px 10px;
+    border-radius: 5px;
+    font-family: inherit;
+}
+
+.stat-value.quality-perfect {
+    background: linear-gradient(135deg, #ffd700, #ff8c00);
+    color: #000;
+    font-weight: 900;
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+.stat-value.quality-good {
+    background: rgba(46, 204, 113, 0.3);
+    color: #2ecc71;
+    border: 1px solid #2ecc71;
+}
+
+.stat-value.quality-poor {
+    background: rgba(231, 76, 60, 0.3);
+    color: #e74c3c;
+    border: 1px solid #e74c3c;
+}
+
+.inspect-close-btn {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    border: none;
+    border-radius: 10px;
+    color: var(--text);
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.inspect-close-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(74, 144, 226, 0.5);
+}
+
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-50px) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes iconFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Cheat Menu */
+.cheat-menu {
+    position: fixed;
+    bottom: -400px;
+    right: 20px;
+    width: 350px;
+    background: linear-gradient(135deg, rgba(20, 20, 30, 0.98), rgba(30, 30, 45, 0.98));
+    border: 2px solid var(--primary);
+    border-radius: 15px;
+    box-shadow: 0 10px 50px rgba(0, 0, 0, 0.8);
+    transition: bottom 0.4s ease;
+    z-index: 10000;
+    backdrop-filter: blur(20px);
+}
+
+.cheat-menu.active {
+    bottom: 20px;
+}
+
+.cheat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    border-radius: 13px 13px 0 0;
+}
+
+.cheat-header h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    color: var(--text);
+}
+
+.cheat-close {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: var(--text);
+    font-size: 1.5rem;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cheat-close:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: rotate(90deg);
+}
+
+.cheat-content {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 350px;
+    overflow-y: auto;
+}
+
+.cheat-btn {
+    background: linear-gradient(135deg, rgba(74, 144, 226, 0.3), rgba(233, 69, 96, 0.3));
+    border: 1px solid rgba(74, 144, 226, 0.5);
+    color: var(--text);
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: left;
+}
+
+.cheat-btn:hover {
+    background: linear-gradient(135deg, rgba(74, 144, 226, 0.5), rgba(233, 69, 96, 0.5));
+    border-color: var(--primary);
+    transform: translateX(5px);
+    box-shadow: 0 5px 20px rgba(74, 144, 226, 0.4);
+}
+
+.cheat-content::-webkit-scrollbar {
+    width: 8px;
+}
+
+.cheat-content::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+}
+
+.cheat-content::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 10px;
+}
+
+.cheat-content::-webkit-scrollbar-thumb:hover {
+    background: var(--secondary);
 }
 
