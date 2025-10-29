@@ -1,0 +1,66 @@
+# CS Case Opening Game
+
+A premium web-based CS:GO case opening simulator with authentic rarity tiers and probabilities.
+
+## 🎨 Rarity System (CS:GO Authentic)
+
+| Color | Rarity | Grade | Probability | Multiplier | Example |
+|-------|--------|-------|-------------|------------|---------|
+| 🟧 Orange | Contraband | Contraband | 0.01% | 250x | M4A4 Howl |
+| 🟨 Gold | Exceedingly Rare | Exceedingly Rare | 0.03% | 100x | ★ Knives & Gloves |
+| 🟥 Red | Ancient | Covert | 0.06% | 20x | AWP Dragon Lore |
+| 🟪 Pink | Legendary | Classified | 0.26% | 10x | AK-47 Vulcan |
+| 🟣 Purple | Mythical | Restricted | 0.64% | 5x | M4A4 Asiimov |
+| 🟦 Dark Blue | Rare | Mil-Spec | 3.2% | 2x | AK-47 Redline |
+| 🔵 Light Blue | Uncommon | Industrial Grade | 15.98% | 0.8x | P90 Sand Spray |
+| ⚪ White | Common | Consumer Grade | 79.92% | 0.3x | P250 Sand Dune |
+
+## 🎮 Features
+
+- **79 Different Cases** - From $2.00 to $25.00
+- **Authentic CS:GO Rarity System** - 8 tiers with realistic probabilities
+- **Smooth Animations** - Premium reel-based case opening
+- **⚡ Instant Skip Toggle** - Skip animations for rapid case opening
+- **Horizontal Scrolling Layout** - Space-efficient design for browsing all cases
+- **Filter & Sort** - Sort by price or name, filter by price range
+- **Inventory System** - Collect and sell items
+- **Statistics Tracking** - Monitor your profit/loss, best items, and more
+- **Drop Rate Viewer** - See exact probabilities for each rarity tier
+- **Sell Functionality** - Convert items back to balance
+- **Responsive Design** - Works on desktop and mobile devices
+
+## 🚀 How to Play
+
+1. Open `index.html` in your browser
+2. Start with $1000 balance
+3. Choose a case to open
+4. Watch the exciting animation
+5. Collect items in your inventory
+6. Sell items for profit or keep collecting
+7. Track your stats and try to profit!
+
+## 📊 Statistics
+
+The game tracks:
+- Total cases opened
+- Total money spent
+- Total value earned
+- Profit/Loss (with color coding)
+- Best item obtained
+
+## 🎯 Special Items
+
+- **Contraband**: Always M4A4 | Howl (rarest item)
+- **Exceedingly Rare**: ★ Knives and ★ Gloves with special prefix
+- **High Tier Items**: Chance for special weapons at Ancient/Legendary tiers
+
+## 🛠️ Technical Details
+
+- Pure HTML/CSS/JavaScript (no dependencies)
+- Responsive design
+- Smooth animations with CSS transitions
+- Realistic probability distribution
+- Local state management
+
+Enjoy the thrill of case opening! 🎰
+
